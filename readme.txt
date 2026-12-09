@@ -2,11 +2,11 @@
 Contributors: sankarsan, wpanchorbay, forhadkhan, arifac
 Tags: woocommerce video, product video, product videos, youtube video, youtube embed
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 6.1
-WC tested up to: 11.0
+WC tested up to: 11.3
 Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
