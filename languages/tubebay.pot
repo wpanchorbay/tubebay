@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TubeBay - YouTube Product Video Gallery & Embeds for WooCommerce 1.4.0\n"
+"Project-Id-Version: TubeBay - YouTube Product Video Gallery & Embeds for WooCommerce 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tubebay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T07:19:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:23:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tubebay\n"
@@ -58,7 +58,7 @@ msgstr ""
 
 #: app/Admin/Admin.php:186
 #: app/Admin/Admin.php:201
-#: app/Admin/ProductMetabox.php:144
+#: app/Admin/ProductMetabox.php:134
 msgid "Loading..."
 msgstr ""
 
@@ -88,144 +88,144 @@ msgstr ""
 msgid "Ready to get started with TubeBay?"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:90
+#: app/Admin/ProductMetabox.php:80
 #: app/Frontend/VideoShortcode.php:188
 #: build/blocks/video/index.js:1
 msgid "TubeBay Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:142
+#: app/Admin/ProductMetabox.php:132
 msgid "Select Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:143
+#: app/Admin/ProductMetabox.php:133
 msgid "Remove Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:145
+#: app/Admin/ProductMetabox.php:135
 msgid "Error loading videos."
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:146
+#: app/Admin/ProductMetabox.php:136
 msgid "No videos found."
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:147
+#: app/Admin/ProductMetabox.php:137
 msgid "Load More"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:148
-#: app/Admin/ProductMetabox.php:339
+#: app/Admin/ProductMetabox.php:138
+#: app/Admin/ProductMetabox.php:329
 msgid "Search videos..."
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:153
+#: app/Admin/ProductMetabox.php:143
 msgid "Showing your most recent videos. Searching your whole channel needs a TubeBay administrator."
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:155
-#: app/Admin/ProductMetabox.php:330
+#: app/Admin/ProductMetabox.php:145
+#: app/Admin/ProductMetabox.php:320
 msgid "Recently Added"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:156
-#: app/Admin/ProductMetabox.php:331
+#: app/Admin/ProductMetabox.php:146
+#: app/Admin/ProductMetabox.php:321
 msgid "Oldest First"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:157
-#: app/Admin/ProductMetabox.php:332
+#: app/Admin/ProductMetabox.php:147
+#: app/Admin/ProductMetabox.php:322
 msgid "Title (A-Z)"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:158
-#: app/Admin/ProductMetabox.php:333
+#: app/Admin/ProductMetabox.php:148
+#: app/Admin/ProductMetabox.php:323
 msgid "Title (Z-A)"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:159
-#: app/Admin/ProductMetabox.php:334
+#: app/Admin/ProductMetabox.php:149
+#: app/Admin/ProductMetabox.php:324
 msgid "Most Viewed"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:185
+#: app/Admin/ProductMetabox.php:175
 msgid "TubeBay Pro feature"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:240
+#: app/Admin/ProductMetabox.php:230
 msgid "Add YouTube Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:243
+#: app/Admin/ProductMetabox.php:233
 msgid "Connect your YouTube account in TubeBay Settings to select YouTube videos."
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:246
+#: app/Admin/ProductMetabox.php:236
 msgid "Add Self-Hosted Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:253
+#: app/Admin/ProductMetabox.php:243
 msgid "Video Gallery Settings"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:260
+#: app/Admin/ProductMetabox.php:250
 msgid "Max Videos:"
 msgstr ""
 
+#: app/Admin/ProductMetabox.php:252
 #: app/Admin/ProductMetabox.php:262
-#: app/Admin/ProductMetabox.php:272
-#: app/Admin/ProductMetabox.php:280
-#: app/Admin/ProductMetabox.php:288
+#: app/Admin/ProductMetabox.php:270
+#: app/Admin/ProductMetabox.php:278
 msgid "Inherit (Global)"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:266
+#: app/Admin/ProductMetabox.php:256
 msgid "Unlimited"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:270
+#: app/Admin/ProductMetabox.php:260
 msgid "Video Position:"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:273
+#: app/Admin/ProductMetabox.php:263
 msgid "First (Before Images)"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:274
+#: app/Admin/ProductMetabox.php:264
 msgid "Last (After Images)"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:278
+#: app/Admin/ProductMetabox.php:268
 msgid "Autoplay First Video:"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:281
-#: app/Admin/ProductMetabox.php:289
+#: app/Admin/ProductMetabox.php:271
+#: app/Admin/ProductMetabox.php:279
 msgid "Yes"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:282
-#: app/Admin/ProductMetabox.php:290
+#: app/Admin/ProductMetabox.php:272
+#: app/Admin/ProductMetabox.php:280
 msgid "No"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:286
+#: app/Admin/ProductMetabox.php:276
 msgid "Show Duration Badge:"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:314
+#: app/Admin/ProductMetabox.php:304
 msgid "Close"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:320
+#: app/Admin/ProductMetabox.php:310
 msgid "Select a Video"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:338
+#: app/Admin/ProductMetabox.php:328
 msgid "Search videos"
 msgstr ""
 
-#: app/Admin/ProductMetabox.php:346
+#: app/Admin/ProductMetabox.php:336
 msgid "Loading videos..."
 msgstr ""
 
@@ -305,46 +305,46 @@ msgstr ""
 msgid "All TubeBay data has been deleted and settings reset to defaults."
 msgstr ""
 
-#: app/Api/YouTubeController.php:209
-#: app/Api/YouTubeController.php:246
-#: app/Api/YouTubeController.php:314
+#: app/Api/YouTubeController.php:210
+#: app/Api/YouTubeController.php:247
+#: app/Api/YouTubeController.php:315
 msgid "API Key or Channel ID missing."
 msgstr ""
 
-#: app/Api/YouTubeController.php:224
+#: app/Api/YouTubeController.php:225
 msgid "Connection successful!"
 msgstr ""
 
-#: app/Api/YouTubeController.php:290
-#: app/Api/YouTubeController.php:332
+#: app/Api/YouTubeController.php:291
+#: app/Api/YouTubeController.php:333
 msgid "Library synced successfully."
 msgstr ""
 
-#: app/Api/YouTubeController.php:368
+#: app/Api/YouTubeController.php:369
 msgid "Sorry, you are not allowed to browse the video library."
 msgstr ""
 
-#: app/Api/YouTubeController.php:609
+#: app/Api/YouTubeController.php:610
 msgid "Account disconnected successfully."
 msgstr ""
 
-#: app/Api/YouTubeController.php:651
+#: app/Api/YouTubeController.php:652
 msgid "No products specified."
 msgstr ""
 
-#: app/Api/YouTubeController.php:743
+#: app/Api/YouTubeController.php:740
 msgid "Products updated successfully."
 msgstr ""
 
-#: app/Api/YouTubeController.php:761
+#: app/Api/YouTubeController.php:758
 msgid "Invalid product ID or empty order."
 msgstr ""
 
-#: app/Api/YouTubeController.php:766
+#: app/Api/YouTubeController.php:763
 msgid "You do not have permission to edit this product."
 msgstr ""
 
-#: app/Api/YouTubeController.php:788
+#: app/Api/YouTubeController.php:785
 msgid "Video order saved successfully."
 msgstr ""
 
@@ -356,12 +356,16 @@ msgstr ""
 msgid "Video player"
 msgstr ""
 
+#. translators: %s: video title
 #: app/Blocks/BlockManager.php:248
+#: templates/gallery-video-slide.php:83
 msgid "Play video"
 msgstr ""
 
 #. translators: %s: video title.
+#. translators: %s: video title
 #: app/Blocks/BlockManager.php:250
+#: templates/gallery-video-slide.php:83
 #, php-format
 msgid "Play video: %s"
 msgstr ""
@@ -390,6 +394,16 @@ msgstr ""
 
 #: app/Frontend/VideoShortcode.php:228
 msgid "Your browser does not support the video tag."
+msgstr ""
+
+#: templates/gallery-video-slide.php:96
+msgid "Product video"
+msgstr ""
+
+#: templates/gallery-video-slide.php:123
+#: build/blocks/video-button/index.js:1
+#: build/blocks/video/index.js:1
+msgid "Video"
 msgstr ""
 
 #: build/blocks/video-button/index.js:1
@@ -588,11 +602,6 @@ msgstr ""
 #: build/blocks/video/index.js:1
 #: build/formats/video-link/index.js:1
 msgid "Use this video"
-msgstr ""
-
-#: build/blocks/video-button/index.js:1
-#: build/blocks/video/index.js:1
-msgid "Video"
 msgstr ""
 
 #: build/blocks/video-button/index.js:1
