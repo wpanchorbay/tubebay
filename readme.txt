@@ -176,6 +176,16 @@ WPAnchorBay [Privacy Policy](https://wpanchorbay.com/privacy-policy/)
 
 == Changelog ==
 
+= 1.4.1 =
+
+- Fixed: a video title containing a double quote or an accented character could save the product's video list as invalid data, so the product silently lost its videos. Video lists now save correctly.
+- Fixed: the TubeBay Video box is always shown on the product screen, so self-hosted videos can be added before YouTube is connected.
+- Fixed: uninstalling with "delete all data" no longer fails under WP-CLI or cron, now removes the log folder, and cleans every site of a multisite network.
+- Fixed: the video thumbnail can be played with the keyboard (Enter or Space), the player has a title for screen readers, and the image text and "Video" badge can be translated.
+- Fixed: video entries with a missing or malformed ID, an unknown type, or a self-hosted ID that is not a video are rejected instead of being saved or printed.
+- Fixed: Google video markup is no longer printed for live streams and premieres, which have no duration.
+- Tested up to WordPress 7.2 and WooCommerce 11.3.
+
 = 1.4.0 =
 
 - Changed: product videos now display at 16:9 by default. Before, a video filled the whole square slot in the gallery, which cropped most YouTube videos. The video now keeps its shape inside the slot, with black bars above and below. To keep the old look, set Video Aspect Ratio to 1:1 in the Video Player settings.
@@ -248,6 +258,9 @@ WPAnchorBay [Privacy Policy](https://wpanchorbay.com/privacy-policy/)
 - Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Fixes product videos being lost when a title contains a quote or accented character, and an uninstall error under WP-CLI. Adds keyboard and screen reader support for the video player. Tested with WordPress 7.2.
 
 = 1.4.0 =
 Videos now show at 16:9 by default instead of filling the square slot. To keep the old look, set Video Aspect Ratio to 1:1 under TubeBay > Video Player. Adds fullscreen, picture-in-picture, play icon styles, video descriptions and Google video markup. Update TubeBay before TubeBay Pro.
