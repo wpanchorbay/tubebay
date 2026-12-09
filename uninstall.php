@@ -29,6 +29,36 @@ wpab_banner_uninstall( WP_UNINSTALL_PLUGIN, $tubebay_wpab_delete );
  * @return void
  */
 function tubebay_run_uninstall() {
+	if ( ! is_multisite() ) {
+		tubebay_run_site_uninstall();
+		return;
+	}
+
+	// Options, post meta, the videos table and the log folder are all per site: clean every site, not just the one that ran the uninstall.
+	$site_ids = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
+
+	foreach ( $site_ids as $site_id ) {
+		switch_to_blog( $site_id );
+		tubebay_run_site_uninstall();
+		restore_current_blog();
+	}
+
+	// Roles are shared by the network, so one pass is enough.
+	tubebay_remove_capabilities();
+}
+
+/**
+ * Uninstall the data of the current site, if that site opted in to it.
+ *
+ * @since  1.4.1
+ * @return void
+ */
+function tubebay_run_site_uninstall() {
 	// Only proceed if user opted in to delete all data.
 	$delete_all = get_option( TUBEBAY_OPTION_PREFIX . 'advanced_deleteAllOnUninstall', false );
 
@@ -36,12 +66,46 @@ function tubebay_run_uninstall() {
 		return;
 	}
 
+	// Logs first: the log file names depend on tubebay_log_secret, which the options cleanup removes.
+	tubebay_delete_logs();
 	tubebay_delete_plugin_options();
 	tubebay_delete_product_meta();
 	tubebay_delete_transients();
 	tubebay_drop_videos_table();
-	tubebay_remove_capabilities();
 	tubebay_unschedule_cron();
+
+	if ( ! is_multisite() ) {
+		tubebay_remove_capabilities();
+	}
+}
+
+/**
+ * Remove the log folder (uploads/tubebay-logs) of the current site.
+ *
+ * @since  1.4.1
+ * @return void
+ */
+function tubebay_delete_logs() {
+	$upload_dir = wp_upload_dir( null, false );
+	$log_dir    = trailingslashit( $upload_dir['basedir'] ) . 'tubebay-logs';
+
+	if ( ! is_dir( $log_dir ) ) {
+		return;
+	}
+
+	$files = scandir( $log_dir );
+	foreach ( (array) $files as $file ) {
+		if ( '.' === $file || '..' === $file ) {
+			continue;
+		}
+		$path = $log_dir . '/' . $file;
+		if ( is_file( $path ) ) {
+			wp_delete_file( $path );
+		}
+	}
+
+	// Only removes the folder when it is empty, so anything unexpected inside is left alone.
+	@rmdir( $log_dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP_Filesystem.DirectFilesystemUsage -- best effort, folder may hold foreign files.
 }
 
 /**
@@ -208,9 +272,8 @@ function tubebay_drop_videos_table() {
  * @return void
  */
 function tubebay_remove_capabilities() {
-	$editable_roles = get_editable_roles();
-
-	foreach ( $editable_roles as $role_name => $role_info ) {
+	// get_editable_roles() lives in wp-admin/includes and is undefined under WP-CLI and cron, so read the role list directly.
+	foreach ( array_keys( wp_roles()->get_names() ) as $role_name ) {
 		$role = get_role( $role_name );
 		if ( $role && $role->has_cap( 'manage_tubebay' ) ) {
 			$role->remove_cap( 'manage_tubebay' );
