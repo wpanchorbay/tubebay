@@ -78,6 +78,10 @@ if ( $tubebay_is_first || ( 'true' === $autoplay && ! $tubebay_known_not_first )
 <div data-thumb="<?php echo esc_url( $vid_thumb ); ?>" class="<?php echo esc_attr( $tubebay_slide_classes ); ?>" data-play-icon="<?php echo esc_attr( $play_icon ); ?>" data-play-icon-color="<?php echo esc_attr( $color ); ?>" data-aspect-ratio="<?php echo esc_attr( $ratio ); ?>" style="--tubebay-aspect: <?php echo esc_attr( $tubebay_aspect ); ?>;">
 	<div class="tubebay-video-frame">
 	<div class="tubebay-video-facade"
+		role="button"
+		tabindex="0"
+		aria-label="<?php echo esc_attr( '' !== $title ? sprintf( /* translators: %s: video title */ __( 'Play video: %s', 'tubebay' ), $title ) : __( 'Play video', 'tubebay' ) ); ?>"
+		data-title="<?php echo esc_attr( $title ); ?>"
 		data-video-id="<?php echo esc_attr( $vid_id ); ?>"
 		data-video-type="<?php echo esc_attr( $vid_type ); ?>"
 		data-video-url="<?php echo esc_attr( $video_url ); ?>"
@@ -89,7 +93,7 @@ if ( $tubebay_is_first || ( 'true' === $autoplay && ! $tubebay_known_not_first )
 		<?php endif; ?>
 		>
 
-		<img src="<?php echo esc_url( $vid_thumb ); ?>" alt="Product Video" width="<?php echo esc_attr( $tubebay_dims[0] ); ?>" height="<?php echo esc_attr( $tubebay_dims[1] ); ?>" <?php echo $tubebay_img_load; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed literal attributes built above. ?> style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; margin: 0;" />
+		<img src="<?php echo esc_url( $vid_thumb ); ?>" alt="<?php echo esc_attr( '' !== $title ? $title : __( 'Product video', 'tubebay' ) ); ?>" width="<?php echo esc_attr( $tubebay_dims[0] ); ?>" height="<?php echo esc_attr( $tubebay_dims[1] ); ?>" <?php echo $tubebay_img_load; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed literal attributes built above. ?> style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; margin: 0;" />
 
 		<?php
 		// Button box per icon style: YouTube keeps its 68x48 pill; circle/triangle are square.
@@ -116,7 +120,7 @@ if ( $tubebay_is_first || ( 'true' === $autoplay && ! $tubebay_known_not_first )
 
 		<?php if ( $show_duration ) : ?>
 			<!-- Badge -->
-			<div class="tubebay-duration-badge" style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; padding: 2px 6px; font-size: 11px; border-radius: 4px; z-index: 2; line-height: 1.2;">Video</div>
+			<div class="tubebay-duration-badge" style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; padding: 2px 6px; font-size: 11px; border-radius: 4px; z-index: 2; line-height: 1.2;"><?php esc_html_e( 'Video', 'tubebay' ); ?></div>
 		<?php endif; ?>
 	</div>
 	</div>

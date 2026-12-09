@@ -73,6 +73,11 @@ function tubebayInitGallery() {
         var videoId = facade.getAttribute('data-video-id');
         var videoType = facade.getAttribute('data-video-type') || 'youtube';
 
+        // The facade stops being a button once the player replaces it.
+        facade.removeAttribute('role');
+        facade.removeAttribute('tabindex');
+        facade.removeAttribute('aria-label');
+
         // Clear the image and play button
         facade.innerHTML = '';
         facade.style.cursor = 'default';
@@ -81,6 +86,7 @@ function tubebayInitGallery() {
             var iframe = document.createElement('iframe');
             iframe.setAttribute('src', youtubeEmbedUrl(videoId, muted));
             iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('title', facade.getAttribute('data-title') || 'Product video');
 
             // Absent means "picture-in-picture allowed" (the setting defaults to true).
             var allowTokens = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope';
@@ -194,6 +200,15 @@ function tubebayInitGallery() {
 
                 // A deliberate click plays with sound.
                 playFacade(this, false);
+            });
+
+            // Keyboard: Enter or Space plays, like a native button.
+            facade.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    playFacade(this, false);
+                }
             });
         });
     }
