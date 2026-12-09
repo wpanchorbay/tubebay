@@ -47,9 +47,6 @@ function tubebay_run_uninstall() {
 		tubebay_run_site_uninstall();
 		restore_current_blog();
 	}
-
-	// Roles are shared by the network, so one pass is enough.
-	tubebay_remove_capabilities();
 }
 
 /**
@@ -73,10 +70,8 @@ function tubebay_run_site_uninstall() {
 	tubebay_delete_transients();
 	tubebay_drop_videos_table();
 	tubebay_unschedule_cron();
-
-	if ( ! is_multisite() ) {
-		tubebay_remove_capabilities();
-	}
+	// Roles live in each site's own options table, so every opted-in site cleans its own.
+	tubebay_remove_capabilities();
 }
 
 /**
