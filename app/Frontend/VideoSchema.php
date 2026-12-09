@@ -186,6 +186,11 @@ class VideoSchema {
 			return null;
 		}
 
+		// A zero-length duration (P0D, PT0S) is what YouTube reports for live streams and premieres; it is not valid for a VideoObject.
+		if ( in_array( $duration, array( 'P0D', 'PT0S' ), true ) || ( isset( $video['duration_seconds'] ) && (int) $video['duration_seconds'] <= 0 ) ) {
+			return null;
+		}
+
 		// uploaded_at is a MySQL DATETIME in UTC.
 		$timestamp = strtotime( $uploaded_at . ' UTC' );
 		if ( false === $timestamp ) {
