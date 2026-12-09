@@ -5,6 +5,7 @@ namespace TubeBay\Integration;
 use TubeBay\Core\Plugin;
 use TubeBay\Data\VideoRepository;
 use TubeBay\Helper\Settings;
+use TubeBay\Helper\VideoEntry;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -310,7 +311,7 @@ class WooCommerce {
 			array_filter(
 				$videos,
 				function ( $video ) {
-					return is_array( $video ) && isset( $video['id'] );
+					return is_array( $video ) && isset( $video['id'] ) && is_scalar( $video['id'] );
 				}
 			)
 		);
@@ -427,6 +428,12 @@ class WooCommerce {
 			$vid_id = (string) $video['video_id'];
 		}
 		if ( '' === $vid_id ) {
+			return '';
+		}
+
+		// Never print a player for an unknown type, a malformed ID, or an attachment that is not a video.
+		$check_type = isset( $video['type'] ) && is_scalar( $video['type'] ) ? (string) $video['type'] : 'youtube';
+		if ( ! in_array( $check_type, VideoEntry::TYPES, true ) || ! VideoEntry::is_valid_id( $vid_id, $check_type ) ) {
 			return '';
 		}
 

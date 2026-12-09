@@ -13,6 +13,7 @@ namespace TubeBay\Admin;
 
 use TubeBay\Core\Plugin;
 use TubeBay\Helper\Settings;
+use TubeBay\Helper\VideoEntry;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -382,20 +383,16 @@ class ProductMetabox {
 
 		// Save multiple videos array
 		$sanitized_ids = array();
-		if ( isset( $_POST['tubebay_video_ids'] ) ) {
-			$video_ids_json = wp_unslash( $_POST['tubebay_video_ids'] );
+		if ( isset( $_POST['tubebay_video_ids'] ) && is_string( $_POST['tubebay_video_ids'] ) ) {
+			$video_ids_json = wp_unslash( $_POST['tubebay_video_ids'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, decoded and sanitized entry by entry below.
 			$decoded        = json_decode( $video_ids_json, true );
 			$video_ids      = is_array( $decoded ) ? $decoded : array();
 
-			// Sanitize array elements
+			// Keep only well-formed entries of a known type.
 			foreach ( $video_ids as $video ) {
-				if ( is_array( $video ) && isset( $video['id'] ) ) {
-					$sanitized_ids[] = array(
-						'id'        => sanitize_text_field( $video['id'] ),
-						'type'      => sanitize_text_field( $video['type'] ?? 'youtube' ),
-						'title'     => sanitize_text_field( $video['title'] ?? '' ),
-						'thumbnail' => esc_url_raw( $video['thumbnail'] ?? '' ),
-					);
+				$entry = VideoEntry::sanitize( $video );
+				if ( null !== $entry ) {
+					$sanitized_ids[] = $entry;
 				}
 			}
 

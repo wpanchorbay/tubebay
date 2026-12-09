@@ -18,6 +18,7 @@ use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
 use TubeBay\Data\Entities\Channel;
+use TubeBay\Helper\VideoEntry;
 
 /**
  * YouTube API Controller class.
@@ -674,39 +675,35 @@ class YouTubeController extends ApiController {
 
 			if ( 'assign' === $action ) {
 				foreach ( $video_ids as $video ) {
-					if ( is_array( $video ) && ! isset( $video['id'] ) ) {
-						continue; // Malformed entry — skip rather than emit a notice.
+					$entry = VideoEntry::sanitize( $video );
+					if ( null === $entry ) {
+						continue; // Malformed, unknown type or bad ID: skip rather than store it.
 					}
-					$vid_id    = is_array( $video ) ? sanitize_text_field( $video['id'] ) : sanitize_text_field( $video );
-					$vid_type  = is_array( $video ) && isset( $video['type'] ) ? sanitize_text_field( $video['type'] ) : 'youtube';
-					$vid_title = is_array( $video ) && isset( $video['title'] ) ? sanitize_text_field( $video['title'] ) : '';
-					$vid_thumb = is_array( $video ) && isset( $video['thumbnail'] ) ? esc_url_raw( $video['thumbnail'] ) : '';
 
-					// Check if already exists
+					// Check if already exists.
 					$exists = false;
 					foreach ( $existing_videos as $ev ) {
-						if ( is_array( $ev ) && $ev['id'] === $vid_id ) {
+						if ( is_array( $ev ) && isset( $ev['id'] ) && (string) $ev['id'] === $entry['id'] ) {
 							$exists = true;
 							break;
 						}
 					}
 
 					if ( ! $exists ) {
-						$existing_videos[] = array(
-							'id'        => $vid_id,
-							'type'      => $vid_type,
-							'title'     => $vid_title,
-							'thumbnail' => $vid_thumb,
-						);
+						$existing_videos[] = $entry;
 					}
 				}
 			} elseif ( 'remove' === $action ) {
 				foreach ( $video_ids as $video ) {
-					$vid_id          = is_array( $video ) ? sanitize_text_field( $video['id'] ) : sanitize_text_field( $video );
+					$vid_id = is_array( $video ) ? ( isset( $video['id'] ) && is_scalar( $video['id'] ) ? sanitize_text_field( (string) $video['id'] ) : '' ) : ( is_scalar( $video ) ? sanitize_text_field( (string) $video ) : '' );
+					if ( '' === $vid_id ) {
+						continue;
+					}
 					$existing_videos = array_filter(
 						$existing_videos,
 						function ( $ev ) use ( $vid_id ) {
-							return ( is_array( $ev ) ? $ev['id'] : $ev ) !== $vid_id;
+							$ev_id = is_array( $ev ) ? ( $ev['id'] ?? '' ) : $ev;
+							return ( is_scalar( $ev_id ) ? (string) $ev_id : '' ) !== $vid_id;
 						}
 					);
 				}
@@ -719,7 +716,7 @@ class YouTubeController extends ApiController {
 			// Update backward compatibility single ID
 			if ( ! empty( $existing_videos ) ) {
 				$first_video = $existing_videos[0];
-				update_post_meta( $product_id, '_tubebay_video_id', is_array( $first_video ) ? sanitize_text_field( $first_video['id'] ) : sanitize_text_field( $first_video ) );
+				update_post_meta( $product_id, '_tubebay_video_id', is_array( $first_video ) && isset( $first_video['id'] ) ? sanitize_text_field( (string) $first_video['id'] ) : sanitize_text_field( (string) ( is_scalar( $first_video ) ? $first_video : '' ) ) );
 			} else {
 				delete_post_meta( $product_id, '_tubebay_video_id' );
 			}
@@ -837,7 +834,10 @@ class YouTubeController extends ApiController {
 				$video_ids = json_decode( $row->video_ids_json, true );
 				if ( is_array( $video_ids ) ) {
 					foreach ( $video_ids as $video ) {
-						$vid_id = is_array( $video ) ? $video['id'] : $video;
+						$vid_id = is_array( $video ) ? ( $video['id'] ?? '' ) : $video;
+						if ( ! is_scalar( $vid_id ) || '' === (string) $vid_id ) {
+							continue;
+						}
 						// Avoid duplicates if already added from _tubebay_video_id
 						$already_added = false;
 						if ( isset( $product_map[ $vid_id ] ) ) {
