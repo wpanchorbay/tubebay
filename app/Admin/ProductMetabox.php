@@ -72,19 +72,8 @@ class ProductMetabox {
 	 * @since 1.0.0
 	 */
 	public function add_metabox() {
-		$is_connected = ( Settings::get( 'connection_status', 'inactive' ) === 'connected' );
-
-		// If not connected, only show metabox if product already has a video.
-		if ( ! $is_connected ) {
-			global $post;
-			if ( $post ) {
-				$video_id = get_post_meta( $post->ID, '_tubebay_video_id', true );
-				if ( empty( $video_id ) ) {
-					return; // Not connected and no video — hide metabox.
-				}
-			}
-		}
-
+		// Always shown: self-hosted videos work without a YouTube connection, and
+		// the box itself tells the editor when YouTube is not connected.
 		add_meta_box(
 			'tubebay_product_video_metabox',
 			__( 'TubeBay Video', 'tubebay' ),
