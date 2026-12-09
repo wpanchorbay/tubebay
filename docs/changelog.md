@@ -2,6 +2,21 @@
 
 All notable changes to TubeBay are documented on this page.
 
+## [1.4.1] - 2026-12-09
+
+### Fixed
+
+- A video title with a double quote or an accented character could save the product's video list as invalid data, so the product silently lost its videos.
+- The **TubeBay Video** box is always shown on the product screen, so self-hosted videos can be added before YouTube is connected.
+- Uninstalling with **Delete all data** no longer fails under WP-CLI or cron, removes the log folder, and cleans every site of a multisite network.
+- The video thumbnail can be played with the keyboard (Enter or Space), the player has a title for screen readers, and the image text and Video badge can be translated.
+- Video entries with a missing or malformed ID, an unknown type, or a self-hosted ID that is not a video are rejected.
+- Google video markup is no longer printed for live streams and premieres, which have no duration.
+
+### Compatibility
+
+- Tested up to WordPress 7.2 and WooCommerce 11.3.
+
 ## [1.4.0] - 2026-11-12
 
 ::: warning Videos change shape on update
