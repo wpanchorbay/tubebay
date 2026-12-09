@@ -410,7 +410,7 @@ class ProductMetabox {
 				}
 			}
 
-			update_post_meta( $post_id, '_tubebay_video_ids', wp_json_encode( $sanitized_ids ) );
+			update_post_meta( $post_id, '_tubebay_video_ids', wp_slash( wp_json_encode( $sanitized_ids ) ) );
 
 			// Maintain backward compatibility with the single ID for legacy fallback
 			if ( ! empty( $sanitized_ids ) ) {

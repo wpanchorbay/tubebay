@@ -714,7 +714,7 @@ class YouTubeController extends ApiController {
 			}
 
 			// Update the post meta
-			update_post_meta( $product_id, '_tubebay_video_ids', wp_json_encode( $existing_videos ) );
+			update_post_meta( $product_id, '_tubebay_video_ids', wp_slash( wp_json_encode( $existing_videos ) ) );
 
 			// Update backward compatibility single ID
 			if ( ! empty( $existing_videos ) ) {
@@ -780,7 +780,7 @@ class YouTubeController extends ApiController {
 			}
 		}
 
-		update_post_meta( $product_id, '_tubebay_video_order', wp_json_encode( $sanitized_order ) );
+		update_post_meta( $product_id, '_tubebay_video_order', wp_slash( wp_json_encode( $sanitized_order ) ) );
 
 		return new WP_REST_Response(
 			array(
