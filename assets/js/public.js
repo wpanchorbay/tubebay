@@ -204,6 +204,10 @@ function tubebayInitGallery() {
 
             // Keyboard: Enter or Space plays, like a native button.
             facade.addEventListener('keydown', function (e) {
+                // Leave keys alone once a player is running, and keys meant for a child (a native video's own controls).
+                if (e.target !== this || this.classList.contains('tubebay-playing')) {
+                    return;
+                }
                 if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
                     e.preventDefault();
                     e.stopPropagation();
