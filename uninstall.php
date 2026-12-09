@@ -105,7 +105,7 @@ function tubebay_delete_logs() {
 	}
 
 	// Only removes the folder when it is empty, so anything unexpected inside is left alone.
-	@rmdir( $log_dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP_Filesystem.DirectFilesystemUsage -- best effort, folder may hold foreign files.
+	@rmdir( $log_dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- best effort, folder may hold foreign files.
 }
 
 /**
